@@ -94,7 +94,7 @@
             <div class="row g-0">
                 <div class="col-md-6">
                     <div class="video">
-                        <button type="button" class="btn-play" data-bs-toggle="modal" data-src="https://www.youtube.com/embed/DWRcNpR6Kdc" data-bs-target="#videoModal">
+                        <button type="button" class="btn-play" data-bs-toggle="modal" data-src="https://www.youtube.com/embed/fuC3dpCPxjk" data-bs-target="#videoModal">
                             <span></span>
                         </button>
                     </div>
@@ -103,7 +103,7 @@
                     <div class="p-5 wow fadeInUp" data-wow-delay="0.2s">
                         <h5 class="section-title ff-secondary text-start text-primary fw-normal">Reservation</h5>
                         <h1 class="text-white mb-4">Book A Table Online</h1>
-                        <form>
+                        <form id="bookingForm">
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <div class="form-floating">
@@ -141,6 +141,25 @@
                                 </div>
                                 <div class="col-12">
                                     <button class="btn btn-primary w-100 py-3" type="submit">Book Now</button>
+                                    <hr class="bg-white">
+
+                                    <h4 class="text-white mt-4">Data Booking</h4>
+
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped bg-white">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>No</th>
+                                                    <th>Name</th>
+                                                    <th>Email</th>
+                                                    <th>Date & Time</th>
+                                                    <th>People</th>
+                                                    <th>Request</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="dataBooking"></tbody>
+                                        </table>
+                                    </div>
                                 </div>
                             </div>
                         </form>
@@ -175,9 +194,9 @@
                 <div class="row g-5">
                     <div class="col-lg-3 col-md-6">
                         <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Company</h4>
-                        <a class="btn btn-link" href="">About Us</a>
-                        <a class="btn btn-link" href="">Contact Us</a>
-                        <a class="btn btn-link" href="">Reservation</a>
+                        <a class="btn btn-link" href="about.html">About Us</a>
+                        <a class="btn btn-link" href="contact.html">Contact Us</a>
+                        <a class="btn btn-link" href="booking.html">Reservation</a>
                         <a class="btn btn-link" href="">Privacy Policy</a>
                         <a class="btn btn-link" href="">Terms & Condition</a>
                     </div>
@@ -220,7 +239,7 @@
                         </div>
                         <div class="col-md-6 text-center text-md-end">
                             <div class="footer-menu">
-                                <a href="">Home</a>
+                                <a href="index.html">Home</a>
                                 <a href="">Cookies</a>
                                 <a href="">Help</a>
                                 <a href="">FQAs</a>
@@ -251,6 +270,46 @@
 
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
+
+    <script>
+        let bookinglist = [];
+
+        document.getElementById("bookingForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let datetime = document.getElementById("datetime").value;
+            let people = document.getElementById("select1").value;
+            let pesan = document.getElementById("message").value;
+
+            bookinglist.push({
+                name, email, datetime, people, pesan
+            });
+
+            tampilkanData();
+            this.reset();
+        });
+
+        function tampilkanData(){
+            let tabel = document.getElementById("dataBooking");
+            tabel.innerHTML = "";
+
+            bookinglist.forEach((item, index) => {
+                tabel.innerHTML += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${item.name}</td>
+                        <td>${item.email}</td>
+                        <td>${item.datetime}</td>
+                        <td>${item.people}</td>
+                        <td>${item.pesan}</td>
+                    </tr>
+                `;
+            });
+        }
+
+    </script>
 </body>
 
 </html>
